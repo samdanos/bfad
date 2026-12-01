@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>
+        BFADS – Baptist Financial Accounting Department System
+    </title>
+
+    <!-- Favicon -->
+    <link rel="logo"
+      type="image/png"
+      href="assets/weblogo.png">
+      
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top">
+
+        <button class="ib"
+                id="tg"
+                aria-label="Toggle sidebar">
+            ☰
+        </button>
+
+<div class="logo">
+    <img src="assets/weblogo.png" alt="Website Logo">
+</div>
+        <div>
+            <b>BFADS</b>
+            <div class="sub">
+                Baptist Financial Accounting Department System
+            </div>
+        </div>
+
+        <div class="sp"></div>
+
+        <span class="dt" id="dt"></span>
+
+        <button class="ib"
+                title="Notifications"
+                onclick="toast('No new notifications')">
+            🔔
+        </button>
+
+        <button class="ib"
+                title="Toggle theme"
+                onclick="theme()">
+            ◐
+        </button>
+
+        <button class="ib"
+                title="Account menu"
+                onclick="toast('Signed in as Finance Officer (demo)')">
+            👤
+        </button>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>
+            Baptist Financial Accounting Department System
+        </h1>
+
+        <p>Society Bible Baptist Church</p>
+        <p>City of Malolos, Bulacan</p>
+
+    </section>
+
+
+    <!-- Main Application -->
+    <div class="app" id="app">
+
+        <!-- Sidebar Navigation -->
+        <nav class="sb" id="nav"></nav>
+
+        <!-- Main Content -->
+        <main id="main"></main>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="foot">
+
+        <h3>Society Bible Baptist Church of Malolos</h3>
+
+        <p>
+            📍 Alejandra Subdivision, Barangay Canalate,
+            City of Malolos, Bulacan
+        </p>
+
+        <p>
+            📞 0966-341-3053 · ✉️ sbbcm12@gmail.com
+        </p>
+
+        <p>
+            <small>Copyright © 2025 Multimedia Ministry</small>
+        </p>
+
+    </footer>
+
+
+    <!-- Overlay -->
+    <div id="ovl"></div>
+
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

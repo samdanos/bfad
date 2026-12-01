@@ -1,0 +1,938 @@
+
+/* =========================================
+   1. ROOT VARIABLES & THEME
+========================================= */
+
+:root {
+    --navy: #007771;
+    --navy2: #006d67;
+    --gold: #0a9a93;
+    --bg: #f8f9fa;
+    --card: #fff;
+    --ink: #2c3e50;
+    --mut: #666;
+    --line: #e3e8ea;
+    --ok: #2b8a57;
+    --bad: #c0453a;
+    --sb: 236px;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #0c1630;
+        --card: #13203f;
+        --ink: #e8ecf6;
+        --mut: #97a3c2;
+        --line: #243456;
+        --navy: #00403d;
+        --gold: #5fd0c9;
+
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #0c1630;
+    --card: #13203f;
+    --ink: #e8ecf6;
+    --mut: #97a3c2;
+    --line: #243456;
+    --navy: #00403d;
+    --gold: #5fd0c9;
+
+    color-scheme: dark;
+}
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 "Inter", system-ui, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--navy);
+    z-index: 30;
+}
+
+/* =========================================
+   3. TOP NAVIGATION
+========================================= */
+
+.top {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+.top b {
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.top .sub {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.top .dt {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.sp {
+    flex: 1;
+}
+
+.ib {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.ib:hover {
+    background: #ffffff1f;
+}
+
+/* =========================================
+   4. LOGO & MAIN APP LAYOUT
+========================================= */
+
+.logo {
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    box-shadow: none;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.app {
+    display: flex;
+    min-height: calc(100vh - 52px);
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    max-width: 1280px;
+}
+
+/* =========================================
+   5. SIDEBAR
+========================================= */
+
+.sb {
+    width: var(--sb);
+    background: var(--navy);
+    padding: 8px;
+    flex: none;
+    transition: width .2s;
+}
+
+.sb a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #c9d2ea;
+    text-decoration: none;
+    padding: 12px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sb a:hover {
+    background: #ffffff14;
+}
+
+.sb a.on {
+    background: var(--navy2);
+    color: #fff;
+    box-shadow: inset 3px 0 #66d6ea;
+}
+
+.sb a i {
+    font-style: normal;
+    width: 20px;
+    text-align: center;
+}
+
+.col .sb {
+    width: 60px;
+}
+
+.col .sb a span {
+    display: none;
+}
+
+/* =========================================
+   6. HEADINGS & TEXT
+========================================= */
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.lead {
+    color: var(--mut);
+    margin: 0 0 16px;
+}
+
+.demo {
+    display: inline-block;
+    background: #0a9a9322;
+    color: var(--gold);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   7. DASHBOARD CARDS
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 0;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .1);
+}
+
+.card.k {
+    transition: all .3s;
+    cursor: default;
+}
+
+.card.k:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #66d6ea, #007e7e);
+    color: #fff;
+}
+
+.card.k:hover .l {
+    color: #fff;
+}
+
+.k .l {
+    color: var(--mut);
+    font-size: 12px;
+}
+
+.k .v {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.k.g {
+    border-top: 3px solid var(--gold);
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+canvas {
+    max-height: 260px;
+}
+
+/* =========================================
+   8. BUTTONS & FORM ELEMENTS
+========================================= */
+
+.bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.btn {
+    background: var(--navy);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+}
+
+.btn.gold {
+    background: linear-gradient(135deg, #66d6ea, #007e7e);
+    color: #fff;
+}
+
+.btn.sec {
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.btn.sm {
+    padding: 3px 9px;
+    font-size: 12px;
+}
+
+.btn.del {
+    background: none;
+    color: var(--bad);
+    border: 1px solid var(--bad);
+}
+
+/* =========================================
+   9. TABLES
+========================================= */
+
+.tw {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    color: var(--mut);
+    font-weight: 500;
+    background: var(--bg);
+}
+
+td.n,
+th.n {
+    text-align: right;
+}
+
+tfoot td {
+    font-weight: 600;
+}
+
+/* =========================================
+   10. CHIPS & PROGRESS BARS
+========================================= */
+
+.chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+}
+
+.chip {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 6px 12px;
+    cursor: pointer;
+    flex: none;
+}
+
+.chip.on {
+    border-color: var(--gold);
+    box-shadow: inset 0 -3px var(--gold);
+}
+
+.chip small {
+    display: block;
+    color: var(--mut);
+}
+
+.pg {
+    height: 8px;
+    background: var(--line);
+    border-radius: 5px;
+    min-width: 90px;
+    overflow: hidden;
+}
+
+.pg i {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+}
+
+.pg.ok i {
+    background: var(--ok);
+}
+
+/* =========================================
+   11. STATUS TAGS
+========================================= */
+
+.tag {
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.t-p {
+    background: #c0453a1f;
+    color: var(--bad);
+}
+
+.t-f {
+    background: #0a9a932a;
+    color: var(--gold);
+}
+
+.t-c {
+    background: #2b8a571f;
+    color: var(--ok);
+}
+
+.up {
+    color: var(--ok);
+}
+
+.dn {
+    color: var(--bad);
+}
+
+/* =========================================
+   12. MODAL & OVERLAY
+========================================= */
+
+.ov {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    display: grid;
+    place-items: center;
+    z-index: 50;
+    padding: 12px;
+}
+
+.md {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    width: min(480px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+/* =========================================
+   13. FORM GROUPS & ERRORS
+========================================= */
+
+.f {
+    margin-bottom: 10px;
+}
+
+.f label {
+    display: block;
+    font-size: 12px;
+    color: var(--mut);
+    margin-bottom: 3px;
+}
+
+.f input,
+.f select,
+.f textarea {
+    width: 100%;
+}
+
+.err {
+    color: var(--bad);
+    font-size: 12px;
+}
+
+/* =========================================
+   14. TOAST NOTIFICATION
+========================================= */
+
+.toast {
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    z-index: 60;
+    border-left: 4px solid var(--gold);
+}
+
+.toast.e {
+    border-color: var(--bad);
+}
+
+/* =========================================
+   15. CALCULATOR
+========================================= */
+
+.calc {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-width: 300px;
+}
+
+.calc button {
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.calc .disp {
+    grid-column: 1 / 5;
+    text-align: right;
+    font-size: 24px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 8px;
+    min-height: 50px;
+    overflow: hidden;
+}
+
+.calc .op {
+    background: var(--navy);
+    color: #fff;
+}
+
+/* =========================================
+   16. FLEXIBLE ROW
+========================================= */
+
+.fm {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* =========================================
+   17. HERO SECTION & FOOTER
+========================================= */
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
+                linear-gradient(135deg, #66d6ea, #007e7e);
+    color: #fff;
+    text-align: center;
+    padding: 2.2rem 5%;
+}
+
+.hero h1 {
+    font-size: clamp(1.3rem, 4vw, 2.4rem);
+    margin: 0 0 .3rem;
+    color: #fff;
+}
+
+.hero p {
+    margin: 0;
+    opacity: .92;
+}
+
+.foot {
+    background: #006d67;
+    color: #fff;
+    padding: 1.5rem 5%;
+    text-align: center;
+}
+
+.foot p {
+    margin: .2rem 0;
+}
+
+.foot small {
+    opacity: .8;
+}
+
+/* =========================================
+   18. FINAL THEME OVERRIDES
+   Preserved from original CSS
+========================================= */
+
+:root {
+    --bg: #fff;
+}
+
+.sb {
+    background: var(--card);
+    border-right: 1px solid var(--line);
+}
+
+.sb a {
+    color: var(--ink);
+}
+
+.sb a:hover {
+    background: #007e7e14;
+}
+
+.sb a.on {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: none;
+}
+
+.hero {
+    background: var(--card);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 1.2rem 5%;
+    text-align: left;
+}
+
+.hero h1 {
+    color: var(--gold);
+}
+
+.hero p {
+    opacity: .8;
+}
+
+.foot {
+    background: var(--bg);
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+
+.foot h3 {
+    margin: 0 0 .4rem;
+    color: var(--gold);
+}
+
+th {
+    border-bottom: 2px solid var(--line);
+}
+
+/* =========================================
+   19. SMOOTH MOTION & ROUNDED DESIGN
+========================================= */
+
+:root {
+    --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+.card {
+    border-radius: 18px;
+}
+
+.btn,
+input,
+select,
+textarea {
+    border-radius: 12px;
+}
+
+.chip,
+.sb a {
+    border-radius: 14px;
+}
+
+.md {
+    border-radius: 22px;
+}
+
+.btn,
+.chip,
+.sb a,
+.step,
+.card.k,
+.ib {
+    transition: transform .25s var(--ease),
+                box-shadow .25s var(--ease),
+                background .3s,
+                color .3s,
+                border-color .3s;
+}
+
+.btn:hover,
+.step:hover,
+.chip:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active,
+.step:active,
+.chip:active,
+.sb a:active,
+.ib:active {
+    transform: scale(.95);
+}
+
+.sb {
+    transition: width .38s var(--ease);
+}
+
+.sb a.on {
+    transition: background .3s;
+}
+
+/* =========================================
+   20. STEPS SECTION
+========================================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.step {
+    background: linear-gradient(135deg, #66d6ea, #007e7e);
+    color: #fff;
+    border: 0;
+    border-radius: 18px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(0, 126, 126, .25);
+}
+
+.step small {
+    display: block;
+    font-weight: 400;
+    opacity: .92;
+    margin-top: 2px;
+}
+
+/* =========================================
+   21. ANIMATIONS
+========================================= */
+
+@keyframes pin {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.pg-in {
+    animation: pin .45s var(--ease);
+}
+
+@keyframes grow {
+    from {
+        width: 0;
+    }
+}
+
+.pg-in .pg i {
+    animation: grow .9s var(--ease);
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.ov {
+    animation: fade .22s;
+}
+
+.md {
+    animation: pop .38s cubic-bezier(.2, .9, .3, 1.15);
+}
+
+@keyframes tin {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(.94);
+    }
+}
+
+.toast {
+    animation: tin .38s cubic-bezier(.2, .9, .3, 1.15);
+}
+
+/* =========================================
+   22. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 760px) {
+    .sb {
+        position: fixed;
+        top: calc(52px + env(safe-area-inset-top, 0px));
+        bottom: 0;
+        left: 0;
+        z-index: 25;
+        transform: translateX(-100%);
+        transition: transform .2s;
+        width: 236px !important;
+    }
+
+    .col .sb {
+        transform: none;
+    }
+
+    .col .sb a span {
+        display: inline;
+    }
+
+    main {
+        padding: 14px;
+    }
+
+    .top .dt,
+    .top .sub {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .sb {
+        transition: transform .4s var(--ease);
+    }
+}
+
+/* =========================================
+   23. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   24. PRINT STYLES
+========================================= */
+
+@media print {
+    .top,
+    .sb,
+    .hero,
+    .foot,
+    .noprint,
+    body::before {
+        display: none !important;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .card {
+        border: 0;
+    }
+}
